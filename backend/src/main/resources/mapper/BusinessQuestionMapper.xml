@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.interview.mapper.BusinessQuestionMapper">
+
+    <insert id="insert" parameterType="com.interview.entity.BusinessQuestion" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO business_question (question, reference_answer)
+        VALUES (#{question}, #{referenceAnswer})
+    </insert>
+
+    <select id="selectAll" resultType="com.interview.entity.BusinessQuestion">
+        SELECT * FROM business_question
+    </select>
+
+    <select id="selectRandom" resultType="com.interview.entity.BusinessQuestion">
+        SELECT * FROM business_question
+        ORDER BY RAND()
+        LIMIT 2
+    </select>
+
+    <select id="selectById" resultType="com.interview.entity.BusinessQuestion">
+        SELECT * FROM business_question WHERE id = #{id}
+    </select>
+
+    <select id="selectRandomExclude" resultType="com.interview.entity.BusinessQuestion">
+        SELECT * FROM business_question
+        WHERE id != #{excludeId}
+        ORDER BY RAND()
+        LIMIT 1
+    </select>
+
+</mapper>

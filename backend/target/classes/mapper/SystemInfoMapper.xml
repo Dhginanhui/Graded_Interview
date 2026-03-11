@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.interview.mapper.SystemInfoMapper">
+
+    <insert id="insert" parameterType="com.interview.entity.SystemInfo" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO system_info (company_name, system_name)
+        VALUES (#{companyName}, #{systemName})
+    </insert>
+
+    <update id="update" parameterType="com.interview.entity.SystemInfo">
+        UPDATE system_info
+        SET company_name = #{companyName},
+            system_name = #{systemName}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM system_info WHERE id = #{id}
+    </delete>
+
+    <select id="selectAll" resultType="com.interview.entity.SystemInfo">
+        SELECT * FROM system_info
+    </select>
+
+    <select id="selectById" resultType="com.interview.entity.SystemInfo">
+        SELECT * FROM system_info WHERE id = #{id}
+    </select>
+
+</mapper>

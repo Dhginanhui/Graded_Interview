@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.interview.mapper.TechnicalQuestionMapper">
+
+    <insert id="insert" parameterType="com.interview.entity.TechnicalQuestion" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO technical_question (level, position, question, reference_answer)
+        VALUES (#{level}, #{position}, #{question}, #{referenceAnswer})
+    </insert>
+
+    <select id="selectAll" resultType="com.interview.entity.TechnicalQuestion">
+        SELECT * FROM technical_question
+    </select>
+
+    <select id="selectByLevelAndPosition" resultType="com.interview.entity.TechnicalQuestion">
+        SELECT * FROM technical_question
+        WHERE level = #{level} AND position = #{position}
+        ORDER BY RAND()
+        LIMIT 5
+    </select>
+
+    <select id="selectById" resultType="com.interview.entity.TechnicalQuestion">
+        SELECT * FROM technical_question WHERE id = #{id}
+    </select>
+
+    <select id="selectRandomByLevelAndPosition" resultType="com.interview.entity.TechnicalQuestion">
+        SELECT * FROM technical_question
+        WHERE level = #{level} AND position = #{position} AND id != #{excludeId}
+        ORDER BY RAND()
+        LIMIT 1
+    </select>
+
+</mapper>

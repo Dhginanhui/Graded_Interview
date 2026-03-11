@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.interview.mapper.InterviewDetailMapper">
+
+    <insert id="insert" parameterType="com.interview.entity.InterviewDetail" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO interview_detail (interview_result_id, question_type, question_id, question_content, reference_answer, score)
+        VALUES (#{interviewResultId}, #{questionType}, #{questionId}, #{questionContent}, #{referenceAnswer}, #{score})
+    </insert>
+
+    <update id="updateScore" parameterType="com.interview.entity.InterviewDetail">
+        UPDATE interview_detail
+        SET score = #{score}
+        WHERE id = #{id}
+    </update>
+
+    <update id="update" parameterType="com.interview.entity.InterviewDetail">
+        UPDATE interview_detail
+        SET question_id = #{questionId},
+            question_content = #{questionContent},
+            reference_answer = #{referenceAnswer},
+            score = #{score}
+        WHERE id = #{id}
+    </update>
+
+    <select id="selectById" resultType="com.interview.entity.InterviewDetail">
+        SELECT * FROM interview_detail WHERE id = #{id}
+    </select>
+
+    <select id="selectByInterviewResultId" resultType="com.interview.entity.InterviewDetail">
+        SELECT * FROM interview_detail WHERE interview_result_id = #{interviewResultId}
+    </select>
+
+</mapper>
